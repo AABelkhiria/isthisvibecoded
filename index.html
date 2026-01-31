@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Is This Vibe Coded?</title>
+  <link rel="stylesheet" href="style.css">
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;800&family=Syncopate:wght@700&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <div class="scanlines"></div>
+  <div class="noise"></div>
+
+  <!-- Settings (Top Right) -->
+  <button id="settings-btn" class="retro-btn icon-only" title="Configure AI">
+    <span>⚙️</span>
+  </button>
+
+  <main class="crt-container">
+    <header class="glitch-wrapper">
+      <h1 class="glitch" data-text="IS THIS VIBE CODED?">IS THIS VIBE CODED?</h1>
+      <div class="subtitle">
+        <span class="bracket">[</span> SYSTEM STATUS: <span id="system-status" class="blink">STANDBY</span> <span
+          class="bracket">]</span>
+      </div>
+    </header>
+
+    <!-- Input Section -->
+    <section id="input-section" class="panel">
+      <div class="terminal-input-group">
+        <span class="prompt">user@vibes:~$</span>
+        <input type="text" id="pr-url" placeholder="./analyze_pr.sh https://github.com/..." autocomplete="off">
+      </div>
+      <button id="analyze-btn" class="retro-btn full-width">EXECUTE VIBE CHECK</button>
+      <div id="error-console" class="error-console hidden">
+        <div class="terminal-header">
+          <span class="dot red"></span>
+          <span class="title">stderr</span>
+        </div>
+        <div class="console-body">
+          <span class="prompt">root@system:~/logs$ cat error.log</span>
+          <p id="error-text"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Loading Section -->
+    <section id="loading" class="hidden">
+      <div class="loading-bar-container">
+        <div class="loading-bar"></div>
+      </div>
+      <p id="loading-text" class="blinking-text"></p>
+    </section>
+
+    <!-- Results Section -->
+    <section id="results" class="hidden">
+      <div class="verdict-panel" id="verdict-panel">
+        <div class="verdict-label">FINAL VERDICT</div>
+        <h2 id="verdict-title" class="glitch-small">PENDING</h2>
+      </div>
+      <div class="meter-wrapper">
+        <div class="meter-track">
+          <div id="vibe-meter-fill" class="meter-fill" style="width: 0%"></div>
+        </div>
+        <div class="meter-legend">
+          <span>CORP_SAFE</span>
+          <span>PURE_CHAOS</span>
+        </div>
+      </div>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">VIBE_SCORE</div>
+          <div class="stat-value" id="score-val">--</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">CONFIDENCE</div>
+          <div class="stat-value" id="confidence-val">-%</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">FILES_TOUCHED</div>
+          <div class="stat-value" id="files-val">-</div>
+        </div>
+      </div>
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <span class="dot red"></span>
+          <span class="dot yellow"></span>
+          <span class="dot green"></span>
+          <span class="title">analysis_log.txt</span>
+        </div>
+        <div class="terminal-body">
+          <p id="ai-explanation" class="typewriter-text"></p>
+        </div>
+      </div>
+      <div class="logs-wrapper">
+        <h3>> DETECTED_SIGNALS</h3>
+        <ul id="heuristics-list" class="mono-list"></ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-line"></div>
+
+    <div class="footer-content">
+      <span class="footer-text">
+        VIBE_CODED WITH <span class="heart">💜</span> AND <span class="strike">ZERO</span> UNIT TESTS.
+      </span>
+
+      <a href="https://www.buymeacoffee.com/simple.notes" target="_blank" class="bmc-button"
+        title="Refill Caffeine Levels">
+        <span class="icon">☕</span>
+        <span class="label">INSERT_COFFEE_TOKEN</span>
+      </a>
+    </div>
+  </footer>
+
+  <!-- Modal -->
+  <dialog id="settings-modal" class="retro-modal">
+    <form method="dialog">
+      <h2 class="modal-title">SYSTEM CONFIG</h2>
+
+      <p class="modal-desc">
+        To power the "advanced" vibe algorithms, this system requires a
+        <strong style="color: var(--primary)">Google Gemini API Key</strong>.
+        We store it locally. We don't steal it.
+      </p>
+
+      <p class="modal-desc">
+        Don't know how to get one?
+        <br>
+        <a href="https://chatgpt.com/?prompt=Get+a+Gemini+API+Key" target="_blank" class="cyber-link">
+          &gt; CLICK HERE
+        </a>
+      </p>
+
+      <label for="api-key" style="display:block; margin-top:1rem;">INSERT_GEMINI_KEY:</label>
+      <input type="password" id="api-key" placeholder="AI_STUDIO_KEY_HERE">
+
+      <div class="modal-actions">
+        <button id="save-key" class="retro-btn small">SAVE_CHANGES</button>
+        <button class="retro-btn small secondary">ABORT</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
